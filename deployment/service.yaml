@@ -7,6 +7,6 @@ spec:
     app: bank-backend
   ports:
     - protocol: TCP
-      port: 8080   # The service port exposed internally
+      port: 8080   # The service exposed internally
       targetPort: 8080  # Container port where your Spring Boot app listens
   type: ClusterIP  # Change LoadBalancer to ClusterIP
