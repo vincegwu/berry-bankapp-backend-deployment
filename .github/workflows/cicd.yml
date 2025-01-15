@@ -39,7 +39,7 @@ jobs:
 
 
 
-  Continues-Deployment-gcp-k8s:
+  Continuous-Deployment-gcp-k8s:
     runs-on: ubuntu-latest
     needs: Continuous-Integration_build_and_push
   
