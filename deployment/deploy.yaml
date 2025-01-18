@@ -33,13 +33,15 @@ spec:
             configMapKeyRef:
               name: bank-backend-config
               key: DB_NAME
-              
-        - name: DB_USERNAME
+
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?createDatabaseIfNotExist=true&useUnicode=true      
+        - name: SPRING_DATASOURCE_USERNAME
           valueFrom:
             secretKeyRef:
               name: bank-backend-secret
               key: DB_USERNAME
-        - name: DB_PASSWORD
+        - name: SPRING_DATASOURCE_PASSWORD
           valueFrom:
             secretKeyRef:
               name: bank-backend-secret
