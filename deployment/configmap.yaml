@@ -3,6 +3,6 @@ kind: ConfigMap
 metadata:
   name: bank-backend-config
 data:
-  DB_HOST: "104.198.227.179"
+  DB_HOST: "35.226.8.78"
   DB_PORT: "3306"
   DB_NAME: "online_banking_system"
