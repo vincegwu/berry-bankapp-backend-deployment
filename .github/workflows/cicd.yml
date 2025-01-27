@@ -12,8 +12,17 @@ on:
 jobs:
   Continuous-Integration_build_and_push:
     runs-on: ubuntu-latest
+    env:
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
 
     steps:
+    - uses: act10ns/slack@v2
+      with:
+        status: Started Deployment
+        channel: '#gke-kubernetes-alert'
+        message: Started Backend Deployment to Kubernetes Cluster...
+      if: always()
+
     - name: Checkout repository
       uses: actions/checkout@v3
       with:
@@ -84,3 +93,10 @@ jobs:
             kubectl apply -f deployment
             sleep 30
             kubectl get pod 
+      
+      - uses: act10ns/slack@v1
+        with:
+            status: ${{ job.status }}
+            steps: ${{ toJson(steps) }}
+            channel: '#gke-kubernetes-alert'
+        if: always()
